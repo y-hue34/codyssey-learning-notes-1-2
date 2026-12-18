@@ -88,6 +88,7 @@ textarea{resize:vertical;min-height:160px}
 .confirm-box p{margin:0}
 .toast{position:fixed;bottom:24px;right:24px;background:#18263c;color:white;padding:11px 18px;border-radius:12px;box-shadow:0 8px 25px #18263c33;z-index:8;animation:enter .25s ease}
 .site-footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);padding:18px;font-size:.82rem}
+.offline-banner{text-align:center;padding:8px 16px;background:#fff1d6;color:#67420a;font-weight:700;font-size:.9rem}
 .sr-only,.skip:not(:focus){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .skip:focus{position:fixed;top:8px;left:8px;background:white;padding:8px;z-index:10}
 @media(max-width:760px){.header-inner,.main-wrap{width:min(100% - 28px,1120px)}.header-inner{height:auto;min-height:68px;padding:10px 0;gap:8px;flex-wrap:wrap}nav{gap:2px}nav a{padding:7px 9px;font-size:.84rem}.main-wrap{padding-top:22px}.hero{min-height:0}.hero-art{display:none}.note-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.page-heading{align-items:flex-start;flex-wrap:wrap}}

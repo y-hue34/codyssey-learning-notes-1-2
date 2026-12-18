@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { useOnlineStatus } from '../hooks/useOnlineStatus';
 
 export function Layout() {
   const { pathname } = useLocation();
+  const online = useOnlineStatus();
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [pathname]);
   return <>
     <a className="skip" href="#main-content" onClick={event => {
@@ -16,6 +18,7 @@ export function Layout() {
         <NavLink to="/about">소개</NavLink><NavLink to="/notes/new" className="nav-new">+ 새 노트</NavLink>
       </nav>
     </div></header>
+    {!online && <div className="offline-banner" role="status">인터넷 연결이 끊겼습니다. 연결을 확인해 주세요.</div>}
     <main id="main-content" tabIndex={-1} className="main-wrap"><div key={pathname} className="route-enter"><Outlet /></div></main>
     <footer className="site-footer">배움노트 · Learning Notes</footer>
   </>;

@@ -20,7 +20,11 @@ export function NoteForm({ initial, onSubmit, onCancel }) {
     if (Object.keys(nextErrors).length) return;
     setBusy(true); setRequestError('');
     try { await onSubmit(values); }
-    catch { setRequestError('저장에 실패했습니다. 네트워크를 확인하고 다시 시도해 주세요.'); }
+    catch (error) {
+      setRequestError(error?.code === 'offline'
+        ? '인터넷 연결을 확인한 후 다시 저장해 주세요.'
+        : '저장에 실패했습니다. 네트워크를 확인하고 다시 시도해 주세요.');
+    }
     finally { setBusy(false); }
   }
   return <form className="form-panel" onSubmit={submit} noValidate>

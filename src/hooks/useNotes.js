@@ -2,8 +2,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { addDoc, collection, deleteDoc, doc, onSnapshot, orderBy, query, serverTimestamp, updateDoc } from 'firebase/firestore';
 import { configured, db, ensureSession } from '../lib/firebase';
 import { normalizeNote } from '../lib/notes';
+import { assertOnline } from '../lib/network';
 
 function message(error) {
+  if (error?.code === 'offline') return '인터넷 연결을 확인한 후 다시 시도해 주세요.';
   if (!configured) return 'Firebase 환경변수가 설정되지 않았습니다. README의 설정 방법을 확인해 주세요.';
   if (error?.code === 'permission-denied' || error?.code === 'firestore/permission-denied') return '데이터 접근 권한이 없습니다. 잠시 후 다시 시도해 주세요.';
   if (error?.code === 'auth/operation-not-allowed') return 'Firebase 익명 로그인이 활성화되지 않았습니다.';
@@ -37,6 +39,7 @@ export function useNotes() {
   }, [attempt]);
 
   const create = useCallback(async values => {
+    assertOnline();
     const user = await ensureSession();
     const result = await addDoc(collection(db, 'users', user.uid, 'notes'), {
       ...normalizeNote(values), createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
@@ -44,12 +47,14 @@ export function useNotes() {
     return result.id;
   }, []);
   const update = useCallback(async (id, values) => {
+    assertOnline();
     const user = await ensureSession();
     await updateDoc(doc(db, 'users', user.uid, 'notes', id), {
       ...normalizeNote(values), updatedAt: serverTimestamp(),
     });
   }, []);
   const remove = useCallback(async id => {
+    assertOnline();
     const user = await ensureSession();
     await deleteDoc(doc(db, 'users', user.uid, 'notes', id));
   }, []);
