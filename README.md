@@ -22,13 +22,13 @@ pnpm preview
 
 ## Firebase 설정
 
-1. Firebase 프로젝트에 웹 앱을 등록하고 Authentication의 익명 로그인 제공업체를 활성화합니다.
+1. Firebase 프로젝트에 웹 앱을 등록합니다.
 2. Cloud Firestore 데이터베이스를 생성합니다. 배포할 규칙은 firestore.rules에 있습니다.
-3. Firebase CLI에 로그인하고 프로젝트를 지정한 뒤 규칙을 배포합니다.
+3. Firebase CLI에 로그인하고 프로젝트를 지정한 뒤 익명 인증 설정과 규칙을 배포합니다. Firebase CLI 15.26 이상이 필요합니다.
 
 ~~~sh
 npx firebase-tools login
-npx firebase-tools deploy --only firestore:rules --project YOUR_PROJECT_ID
+npx firebase-tools deploy --only auth,firestore:rules --project YOUR_PROJECT_ID
 ~~~
 
 4. 웹 앱 설정의 apiKey, authDomain, projectId, appId를 각각 .env.example에 적힌 이름에 맞춰 입력합니다. .env는 Git에 포함하지 않습니다.
