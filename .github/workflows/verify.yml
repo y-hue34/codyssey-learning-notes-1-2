@@ -21,4 +21,6 @@ jobs:
           distribution: temurin
           java-version: 25
       - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm test
+      - run: pnpm build
       - run: pnpm dlx firebase-tools@16.0.0 emulators:exec --only auth,firestore --project demo-codyssey "node --test integration/firestore.test.js"

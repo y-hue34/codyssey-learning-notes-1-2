@@ -2,6 +2,8 @@
 
 React로 만드는 개인 학습 기록 SPA입니다. Firebase Authentication 익명 로그인과 Cloud Firestore를 사용해 브라우저별 기록을 저장합니다.
 
+배포 사이트는 [배움노트](https://codyssey-notes-mxspg8fk-0wxx.web.app)에서 이용할 수 있습니다. 저장소는 [GitHub](https://github.com/y-hue34/codyssey-learning-notes-1-2)에서 확인할 수 있습니다.
+
 ## 실행 방법
 
 Node.js 24와 pnpm 11.25.0을 준비합니다.
@@ -32,7 +34,14 @@ npx firebase-tools deploy --only auth,firestore:rules --project YOUR_PROJECT_ID
 ~~~
 
 4. 웹 앱 설정의 apiKey, authDomain, projectId, appId를 각각 .env.example에 적힌 이름에 맞춰 입력합니다. .env는 Git에 포함하지 않습니다.
-5. GitHub Pages 배포 시 저장소 Settings → Secrets and variables → Actions에 네 환경변수를 repository secrets로 등록합니다. Settings → Pages → Build and deployment의 Source를 GitHub Actions로 선택합니다. main 브랜치에 푸시하면 워크플로가 테스트, 빌드, 배포를 실행합니다.
+5. Firebase Hosting으로 배포하려면 .env 설정 후 빌드하고 아래 명령을 실행합니다. YOUR_PROJECT_ID를 실제 프로젝트 ID로 바꿉니다.
+
+~~~sh
+pnpm build
+npx firebase-tools deploy --only hosting,auth,firestore:rules --project YOUR_PROJECT_ID
+~~~
+
+Firebase Hosting의 배포 주소는 CLI 출력에 표시됩니다. 배포 전에 Firebase 콘솔에서 익명 인증과 Firestore 데이터베이스가 준비되어 있는지 확인합니다. 무료 Spark 요금제의 사용 한도를 확인하고 결제 계정은 연결하지 않습니다.
 
 Firebase 웹 설정 값은 클라이언트 빌드에 포함됩니다. 데이터 접근은 firestore.rules의 사용자별 권한으로 제한합니다. 서비스 계정 키는 클라이언트에 넣지 않습니다. 익명 계정은 브라우저 저장소를 지우면 복구할 수 없습니다.
 
@@ -50,7 +59,7 @@ React 18, React Router 6, Vite, JavaScript, CSS, Firebase Authentication, Cloud 
 - /about 서비스 소개
 - 그 외 주소는 페이지 없음 화면
 
-GitHub Pages에서 새로고침을 지원하도록 HashRouter를 사용합니다. 실제 주소는 #/notes 형태입니다.
+새로고침과 정적 호스팅을 지원하도록 HashRouter를 사용합니다. 실제 주소는 #/notes 형태입니다.
 
 ## 구조와 데이터 흐름
 
