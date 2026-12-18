@@ -5,5 +5,8 @@ dist/
 !.env.example
 .firebase/
 firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+*-debug.log
 *.local
 .DS_Store

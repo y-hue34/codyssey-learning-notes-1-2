@@ -64,3 +64,20 @@ GitHub Pages에서 새로고침을 지원하도록 HashRouter를 사용합니다
 ## 확인 항목
 
 빈 목록, 검색 결과 없음, 필수값 검증, 저장 중 표시, 상세 조회, 수정, 삭제, 잘못된 주소, 네트워크 오류와 재시도를 확인합니다. 자동 테스트는 검증, 정규화, 검색과 날짜 처리를 확인합니다.
+
+Firebase Emulator Suite 통합 테스트는 Java 25와 Firebase CLI 16을 사용합니다. 실제 프로젝트 데이터에 접근하지 않습니다.
+
+~~~sh
+pnpm dlx firebase-tools@16.0.0 emulators:exec --only auth,firestore --project demo-codyssey "node --test integration/firestore.test.js"
+~~~
+
+통합 테스트는 등록, 조회, 수정, 삭제와 다른 사용자 접근 및 잘못된 데이터 거부를 확인합니다.
+개발 화면을 에뮬레이터에 연결하려면 `.env.emulator.local`에 아래 값을 넣고 에뮬레이터를 실행한 후 `pnpm dev --mode emulator`를 실행합니다.
+
+~~~dotenv
+VITE_FIREBASE_API_KEY=demo-key
+VITE_FIREBASE_AUTH_DOMAIN=demo-codyssey.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=demo-codyssey
+VITE_FIREBASE_APP_ID=demo-app
+VITE_USE_FIREBASE_EMULATORS=true
+~~~
