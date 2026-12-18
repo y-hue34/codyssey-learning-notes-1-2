@@ -59,7 +59,7 @@ React 18, React Router 6, Vite, JavaScript, CSS, Firebase Authentication, Cloud 
 - /about 서비스 소개
 - 그 외 주소는 페이지 없음 화면
 
-새로고침과 정적 호스팅을 지원하도록 HashRouter를 사용합니다. 실제 주소는 #/notes 형태입니다.
+BrowserRouter를 사용합니다. Firebase Hosting의 SPA 재작성 설정으로 /notes 같은 주소를 직접 열거나 새로고침할 수 있습니다.
 
 ## 구조와 데이터 흐름
 
